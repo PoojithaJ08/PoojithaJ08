@@ -1,80 +1,90 @@
-```
-╔═══════════════════════════════════════════════════════════╗
-║       POOJITHA · SENIOR DATA ANALYST & DATA ENGINEER      ║
-║       New York, NY  ·  10+ years                          ║
-╚═══════════════════════════════════════════════════════════╝
-```
+# Poojitha Krishna Jonnalagadda
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/poojithaj15) [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:jonnalagadda.pk08@gmail.com) ![Profile Views](https://komarev.com/ghpvc/?username=PoojithaJ08&style=flat-square&color=0f3460&label=profile+views)
+**Senior SAP Functional Consultant & Data Engineer** · Virginia Beach, VA
+9 years of experience · H4 EAD — authorized to work for any U.S. employer, no sponsorship required
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/poojithaj11) [![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:pkj08.work@gmail.com)
 
 ---
 
-### What I do
+## What I do
 
-I build data infrastructure that turns fragmented, noisy data into decisions people trust.
+I work both sides of enterprise data: the SAP systems that run the business, and the pipelines that turn their data into decisions.
 
-Most churn metrics are inflated — billing systems record plan upgrades as cancellations. Most dashboards report symptoms, not causes. My work is finding and fixing the measurement layer before the analysis begins.
+- **SAP (functional):** SD / MM / PP on S/4HANA — Order-to-Cash (OTC) and Procure-to-Pay (P2P), master data migration, cutover support, and integration testing across full-cycle implementations.
+- **Data engineering:** SQL and Python (9 years), ETL/ELT pipelines, Snowflake, dbt, AWS, and Azure — with a specialty in data quality: validation, reconciliation, and fixing the measurement layer before analysis begins.
 
-**Currently:** Senior Data Analyst / Data Engineer @ [American Express](https://americanexpress.com), New York, NY  
-**Stack:** SQL · Python · Snowflake · Azure · AWS · Power BI · dbt  
-**Focus:** Data engineering · Cloud analytics · BI · AI/ML · Data governance
-
----
-
-### Featured Projects
-
-- **[📉 SaaS Churn Pipeline](https://github.com/PoojithaJ08/saas-churn-plan-change-analysis)** [![dbt CI](https://github.com/PoojithaJ08/saas-churn-plan-change-analysis/actions/workflows/dbt-ci.yml/badge.svg)](https://github.com/PoojithaJ08/saas-churn-plan-change-analysis/actions)  
-  End-to-end pipeline separating true cancellations from plan changes. 37.5% of raw churn events were billing noise — not real customer loss.  
-  `PostgreSQL` `dbt` `Docker` `Streamlit` `GitHub Actions`
-
-- **[🔧 SQL Pattern Library](https://github.com/PoojithaJ08/sql-analytics-patterns)**  
-  Production-ready SQL patterns for cohort analysis, retention curves, funnel metrics, and window function recipes. Built from 10 years of real analytics work.  
-  `PostgreSQL` `Snowflake` `dbt`
-
-- **[🤖 Customer Churn Prediction](https://github.com/PoojithaJ08/customer-churn-prediction)**  
-  ML pipeline for customer segmentation and churn prediction — feature engineering, model training, and scoring on behavioral data.  
-  `Python` `scikit-learn` `pandas` `Azure`
-
-- **[🏥 Healthcare Claims Denial Analytics](https://github.com/PoojithaJ08/healthcare-claims-denial-analytics)**  
-  Claims denial & revenue leakage analytics using SQL, Python, and Power BI.  
-  `SQL` `Python` `Power BI`
+Most churn metrics are inflated — billing systems record plan changes as cancellations. Most migration defects surface at go-live because nobody validated the load. My projects below are about catching those problems early, with the numbers to prove it.
 
 ---
 
-### Technical Stack
+## Featured projects
+
+### SAP & data quality
+
+- **[SAP OTC & Master Data Migration Pack](https://github.com/PoojithaJ08/sap-otc-master-data-migration-pack)**
+  End-to-end Order-to-Cash process and data-flow documentation, SQL validation checks for customer/material/pricing master data, and a phased cutover checklist — drawn from production migration work (25,000 master-data records, 35 data objects, 8 plants).
+  `SAP S/4HANA` `SD/MM/PP` `SQL` `Cutover`
+
+- **[Data Quality & ETL Validation Toolkit](https://github.com/PoojithaJ08/data-quality-etl-validation-toolkit)**
+  Runnable Python toolkit that validates master-data files against configurable rules (duplicates, missing mandatory fields, format and reference checks) and produces a pass/fail report — the same validation approach I use on migration loads, plus a Jira/Splunk REST API extraction sample.
+  `Python` `ETL` `Data Quality`
+
+- **[Cloud Data Pipeline, End to End](https://github.com/PoojithaJ08/cloud-data-pipeline-end-to-end)**
+  A complete cloud data pipeline that runs end to end: sample extracts → ingest → cleanse/dedupe → validate → partitioned output → reconciliation report (42 rows in, 31 clean out), in pure Python locally and in PySpark for EMR/Glue/Databricks, with Snowflake SQL, dbt models, an Airflow DAG, and AWS/Azure mappings.
+  `Python` `PySpark` `Snowflake` `dbt` `Airflow` `AWS` `Azure`
+
+**Skill coverage:** these showcase projects were audited skill-by-skill against my five resumes — 45 skills audited → 32 demonstrated with artifacts, 4 at notes level, 2 partial, 7 deliberately resume-only (each with a stated reason).
+
+### Analytics engineering
+
+- **[SaaS Churn Plan-Change Analysis](https://github.com/PoojithaJ08/saas-churn-plan-change-analysis)**
+  SQL + dbt pipeline that separates true cancellations from plan changes — 37.5% of raw "churn" in the dataset was billing noise, not customer loss. Docker one-command setup, automated dbt tests, CI.
+  `PostgreSQL` `dbt` `Docker` `GitHub Actions`
+
+- **[Churn Signal SQL](https://github.com/PoojithaJ08/churn-signal-sql)**
+  Pure-SQL early warning system: engagement decay scoring and behavioral signals flag at-risk SaaS accounts 30–60 days before churn — no ML required.
+  `SQL` `PostgreSQL` `Python`
+
+- **[Customer Churn Prediction](https://github.com/PoojithaJ08/customer-churn-prediction)**
+  Random Forest churn model with a 60-day early-warning window — 0.81 ROC-AUC (5-fold CV), tuned for recall, with feature engineering pipeline, unit tests, CI, and a Streamlit dashboard.
+  `Python` `scikit-learn` `pandas` `Streamlit`
+
+- **[Student Placement Analytics](https://github.com/PoojithaJ08/student-placement-analytics)**
+  Strategic analysis of 25,000 student placement records (44 features) in Snowflake — 8 analyses covering placement drivers, salary decomposition, and risk-adjusted placement quality, with a Power BI dashboard.
+  `Snowflake` `SQL` `Power BI` `Python`
+
+---
+
+## Technical stack
 
 ```
-Languages           │  SQL (CTEs, Window Functions, Stored Procedures) · Python (Pandas, NumPy, Scikit-learn) · R
-Data Engineering    │  Azure Data Factory · AWS Glue · dbt · Apache Spark · Hadoop · Hive · ETL/ELT Pipelines
-Cloud & Warehousing │  Azure (Data Factory, SQL, Data Lake, Databricks) · AWS (S3, Glue, RDS, Redshift, EC2) · Snowflake · GCP · BigQuery
-Databases           │  PostgreSQL · SQL Server · MySQL · Oracle · Teradata · Azure SQL · AWS RDS · NoSQL
-Analytics & BI      │  Power BI (DAX) · Tableau · Streamlit · Jupyter · Google Analytics · Adobe Analytics
-AI & ML             │  NLP · ML (Regression, Classification, Clustering) · A/B Testing · RAG · LLM Integration · Forecasting
-Governance & Ops    │  Data Governance · IAM · Data Lineage · Compliance Reporting · Agile/Scrum · Jira · Confluence
+SAP            │  S/4HANA · SD · MM · PP · OTC · P2P · Master Data Migration · Cutover · IDoc/EDI support
+Languages      │  SQL (9 yrs) · Python (9 yrs)
+Data Eng.      │  ETL/ELT pipelines · dbt · Snowflake · Data validation & reconciliation
+Cloud          │  AWS · Azure · Microsoft Fabric
+Tools          │  Git/GitHub · Jira & Splunk (REST API extraction) · GitLab/Jenkins (basic)
 ```
 
 ---
 
-### By the numbers
+## Background
 
-```
-10+   years in data analytics & engineering
-4     companies  (American Express · 7-Eleven · Max Healthcare · Canara HSBC)
-5+    industries  (fintech · retail · supply chain · healthcare · insurance)
-45%   reduction in report turnaround at American Express (20+ reports unified)
-200+  retail locations served via automated AWS Glue pipelines at 7-Eleven
-75%   faster report load times at Max Healthcare (8 min → under 2 min)
-```
+| Period | Role |
+|---|---|
+| Oct 2024 – present | Senior SAP Consultant — Infogain |
+| May 2022 – Sep 2024 | SAP Consultant — Clorox |
+| Apr 2019 – Jan 2021 | SAP Consultant — Hero MotoCorp |
+| Jun 2017 – Mar 2019 | SAP Consultant — Bata India |
 
----
-
-### Currently building
-
-- `saas-churn-plan-change-analysis` — live dashboard deploy to Streamlit Cloud
-- `sql-analytics-patterns` — reusable query library for cohort & funnel analysis
-- `churn-signal-sql` — SQL-based early warning signals for customer churn
+Education: BTech, Computer Science — JNTU (2013–2017)
 
 ---
 
-*Data quality is not a technical problem. It's a trust problem.*  
-*Every pipeline I build is a commitment to numbers you can actually use.*
+## Contact
+
+- **Email:** pkj08.work@gmail.com
+- **LinkedIn:** [linkedin.com/in/poojithaj11](https://linkedin.com/in/poojithaj11)
+- **Location:** Virginia Beach, VA — open to remote roles and relocation anywhere in the USA
+
+*Data quality is not a technical problem. It's a trust problem — every pipeline I build is a commitment to numbers you can actually use.*
