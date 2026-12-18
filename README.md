@@ -11,10 +11,11 @@
 
 I work both sides of enterprise data: the SAP systems that run the business, and the pipelines that turn their data into decisions.
 
-- **SAP (functional):** SD / MM / PP on S/4HANA — Order-to-Cash (OTC) and Procure-to-Pay (P2P), master data migration, cutover support, and integration testing across full-cycle implementations.
-- **Data engineering:** SQL and Python (9 years), ETL/ELT pipelines, Snowflake, dbt, AWS, and Azure — with a specialty in data quality: validation, reconciliation, and fixing the measurement layer before analysis begins.
+On the SAP side, I'm a functional consultant — SD / MM / PP on S/4HANA, mostly Order-to-Cash and Procure-to-Pay. A lot of my work has been master data migration, cutover, and integration testing on full-cycle implementations.
 
-Most churn metrics are inflated — billing systems record plan changes as cancellations. Most migration defects surface at go-live because nobody validated the load. My projects below are about catching those problems early, with the numbers to prove it.
+On the data side, I write SQL and Python (9 years of both) and build ETL/ELT pipelines — Snowflake, dbt, AWS, Azure. Data quality is the thread through all of it. I'd rather spend a week validating a load than a month fixing orders after go-live, and I've done enough of the second to know.
+
+Two things I keep running into: churn numbers that are inflated because billing systems record plan changes as cancellations, and migration defects that only show up at go-live because nobody checked the load properly. Most of the projects below came out of one of those two problems.
 
 ---
 
@@ -23,37 +24,37 @@ Most churn metrics are inflated — billing systems record plan changes as cance
 ### SAP & data quality
 
 - **[SAP OTC & Master Data Migration Pack](https://github.com/PoojithaJ08/sap-otc-master-data-migration-pack)**
-  End-to-end Order-to-Cash process and data-flow documentation, SQL validation checks for customer/material/pricing master data, and a phased cutover checklist — drawn from production migration work (25,000 master-data records, 35 data objects, 8 plants).
+  How I run the data side of an OTC programme, written down: process and data-flow documentation, the SQL checks I run on customer/material/pricing data before and after a load, and the cutover checklist I work to. It comes from real migration work — 25,000 master-data records, 35 data objects, 8 plants.
   `SAP S/4HANA` `SD/MM/PP` `SQL` `Cutover`
 
 - **[Data Quality & ETL Validation Toolkit](https://github.com/PoojithaJ08/data-quality-etl-validation-toolkit)**
-  Runnable Python toolkit that validates master-data files against configurable rules (duplicates, missing mandatory fields, format and reference checks) and produces a pass/fail report — the same validation approach I use on migration loads, plus a Jira/Splunk REST API extraction sample.
+  A small Python toolkit I use to validate master-data files before a load — duplicates, missing mandatory fields, format and reference checks — with a pass/fail report at the end. There's also a Jira/Splunk REST extraction sample in there, for when the source data isn't sitting in a file.
   `Python` `ETL` `Data Quality`
 
 - **[Cloud Data Pipeline, End to End](https://github.com/PoojithaJ08/cloud-data-pipeline-end-to-end)**
-  A complete cloud data pipeline that runs end to end: sample extracts → ingest → cleanse/dedupe → validate → partitioned output → reconciliation report (42 rows in, 31 clean out), in pure Python locally and in PySpark for EMR/Glue/Databricks, with Snowflake SQL, dbt models, an Airflow DAG, and AWS/Azure mappings.
+  The same pipeline in two forms: pure Python you can run on a laptop today (42 sample rows in, 31 clean out, everything reconciled), and PySpark for EMR/Glue/Databricks. Snowflake SQL, dbt models, an Airflow DAG, and notes on how each stage maps to AWS and Azure.
   `Python` `PySpark` `Snowflake` `dbt` `Airflow` `AWS` `Azure`
 
 - **[OTC Analytics Data Mart](https://github.com/PoojithaJ08/otc-analytics-data-mart)**
-  End-to-end data mart built from sample SAP Order-to-Cash extracts: Python ETL into a SQLite star schema (dimensions + sales/delivery/billing facts), data-quality checks with explicit rejects, and KPI queries — fill rate, on-time delivery, billing accuracy, order cycle time — with Power BI-ready CSV extracts and a DAX measures doc.
+  Sample SAP sales-order extracts turned into a star schema (SQLite, built by a Python ETL), with the KPIs I actually get asked for — fill rate, on-time delivery, billing accuracy, order cycle time. Bad rows get rejected and reported, never quietly dropped. Power BI-ready CSVs and a DAX measures doc are included.
   `Python` `SQL` `Data Modeling` `ETL` `Power BI (DAX)`
 
 ### Analytics engineering
 
 - **[SaaS Churn Plan-Change Analysis](https://github.com/PoojithaJ08/saas-churn-plan-change-analysis)**
-  SQL + dbt pipeline that separates true cancellations from plan changes — 37.5% of raw "churn" in the dataset was billing noise, not customer loss. Docker one-command setup, automated dbt tests, CI.
+  A SQL + dbt pipeline that separates real cancellations from plan changes. In this dataset, 37.5% of the raw "churn" was billing noise, not customers leaving. Runs with one Docker command, with dbt tests and CI.
   `PostgreSQL` `dbt` `Docker` `GitHub Actions`
 
 - **[Churn Signal SQL](https://github.com/PoojithaJ08/churn-signal-sql)**
-  Pure-SQL early warning system: engagement decay scoring and behavioral signals flag at-risk SaaS accounts 30–60 days before churn — no ML required.
+  Pure SQL, no ML: engagement-decay scoring and a few behavioural signals that flag at-risk SaaS accounts 30–60 days before they churn.
   `SQL` `PostgreSQL` `Python`
 
 - **[Customer Churn Prediction](https://github.com/PoojithaJ08/customer-churn-prediction)**
-  Random Forest churn model with a 60-day early-warning window — 0.81 ROC-AUC (5-fold CV), tuned for recall, with feature engineering pipeline, unit tests, CI, and a Streamlit dashboard.
+  When I do use ML, it's this kind of thing — a Random Forest churn model with a 60-day early-warning window. 0.81 ROC-AUC (5-fold CV), tuned for recall, with a feature pipeline, unit tests, CI, and a Streamlit dashboard.
   `Python` `scikit-learn` `pandas` `Streamlit`
 
 - **[Student Placement Analytics](https://github.com/PoojithaJ08/student-placement-analytics)**
-  Strategic analysis of 25,000 student placement records (44 features) in Snowflake — 8 analyses covering placement drivers, salary decomposition, and risk-adjusted placement quality, with a Power BI dashboard.
+  25,000 student placement records (44 features) analysed in Snowflake — 8 analyses on what drives placements, how salary breaks down, and what "good placement" means once you adjust for risk. Power BI dashboard on top.
   `Snowflake` `SQL` `Power BI` `Python`
 
 ---
