@@ -34,7 +34,9 @@ Most churn metrics are inflated — billing systems record plan changes as cance
   A complete cloud data pipeline that runs end to end: sample extracts → ingest → cleanse/dedupe → validate → partitioned output → reconciliation report (42 rows in, 31 clean out), in pure Python locally and in PySpark for EMR/Glue/Databricks, with Snowflake SQL, dbt models, an Airflow DAG, and AWS/Azure mappings.
   `Python` `PySpark` `Snowflake` `dbt` `Airflow` `AWS` `Azure`
 
-**Skill coverage:** these showcase projects were audited skill-by-skill against my five resumes — 45 skills audited → 32 demonstrated with artifacts, 4 at notes level, 2 partial, 7 deliberately resume-only (each with a stated reason).
+- **[OTC Analytics Data Mart](https://github.com/PoojithaJ08/otc-analytics-data-mart)**
+  End-to-end data mart built from sample SAP Order-to-Cash extracts: Python ETL into a SQLite star schema (dimensions + sales/delivery/billing facts), data-quality checks with explicit rejects, and KPI queries — fill rate, on-time delivery, billing accuracy, order cycle time — with Power BI-ready CSV extracts and a DAX measures doc.
+  `Python` `SQL` `Data Modeling` `ETL` `Power BI (DAX)`
 
 ### Analytics engineering
 
